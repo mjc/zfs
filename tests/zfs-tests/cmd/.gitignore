@@ -66,3 +66,4 @@
 /setlease
 /file_unlink_fh
 /zcp_support
+/zstd_dctx_test
