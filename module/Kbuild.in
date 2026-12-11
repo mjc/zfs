@@ -284,6 +284,9 @@ ZFS_ZSTD_FLAGS += -DZSTD_NO_INTRINSICS
 # Disable tracing for kernel builds
 ZFS_ZSTD_FLAGS += -DZSTD_TRACE=0
 
+# Use Linux kernel CPU feature detection on x86
+ZFS_ZSTD_FLAGS += -DZSTD_LINUX_KERNEL
+
 ZSTD_OBJS := \
 	zfs_zstd.o \
 	zstd_sparc.o
