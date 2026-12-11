@@ -156,7 +156,10 @@ struct ZSTD_DCtx_s
     size_t staticSize;
     int isFrameDecompression;
 #if DYNAMIC_BMI2
-    int bmi2;                     /* == 1 if the CPU supports BMI2 and 0 otherwise. CPU support is determined dynamically once per context lifetime. */
+    int bmi2;                     /* == 1 if the CPU supports BMI2 and 0 otherwise when CPU state
+                                   * is cached per context. Never read this directly: use
+                                   * ZSTD_DCtx_get_bmi2(), which also handles builds where cached
+                                   * CPU state is not used. */
 #endif
 
     /* dictionary */
@@ -212,7 +215,7 @@ struct ZSTD_DCtx_s
 };  /* typedef'd to ZSTD_DCtx within "zstd.h" */
 
 MEM_STATIC int ZSTD_DCtx_get_bmi2(const struct ZSTD_DCtx_s *dctx) {
-#if DYNAMIC_BMI2
+#if DYNAMIC_BMI2 && !defined(ZSTD_USE_KERNEL_CPU_FEATURES)
     return dctx->bmi2;
 #else
     (void)dctx;
