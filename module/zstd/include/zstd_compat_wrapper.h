@@ -92,6 +92,7 @@
 #define	ZSTD_getErrorCode zfs_ZSTD_getErrorCode
 #define	ZSTD_getErrorName zfs_ZSTD_getErrorName
 #define	ZSTD_getErrorString zfs_ZSTD_getErrorString
+#define	ZSTD_isDeterministicBuild zfs_ZSTD_isDeterministicBuild
 #define	ZSTD_isError zfs_ZSTD_isError
 #define	ZSTD_versionNumber zfs_ZSTD_versionNumber
 #define	ZSTD_versionString zfs_ZSTD_versionString
@@ -190,7 +191,6 @@
 #define	ZSTD_compress_usingCDict_advanced zfs_ZSTD_compress_usingCDict_advanced
 #define	ZSTD_compress_usingDict zfs_ZSTD_compress_usingDict
 #define	ZSTD_convertBlockSequences zfs_ZSTD_convertBlockSequences
-#define	ZSTD_copyCCtx zfs_ZSTD_copyCCtx
 #define	ZSTD_createCCtx zfs_ZSTD_createCCtx
 #define	ZSTD_createCCtxParams zfs_ZSTD_createCCtxParams
 #define	ZSTD_createCCtx_advanced zfs_ZSTD_createCCtx_advanced
@@ -202,6 +202,7 @@
 #define	ZSTD_createCStream_advanced zfs_ZSTD_createCStream_advanced
 #define	ZSTD_cycleLog zfs_ZSTD_cycleLog
 #define	ZSTD_defaultCLevel zfs_ZSTD_defaultCLevel
+#define	ZSTD_deriveSeqStoreChunk zfs_ZSTD_deriveSeqStoreChunk
 #define	ZSTD_endStream zfs_ZSTD_endStream
 #define	ZSTD_estimateCCtxSize zfs_ZSTD_estimateCCtxSize
 #define	ZSTD_estimateCCtxSize_usingCCtxParams zfs_ZSTD_estimateCCtxSize_usingCCtxParams
@@ -255,6 +256,7 @@
 #define	ZSTD_toFlushNow zfs_ZSTD_toFlushNow
 #define	ZSTD_writeLastEmptyBlock zfs_ZSTD_writeLastEmptyBlock
 #define	ZSTD_writeSkippableFrame zfs_ZSTD_writeSkippableFrame
+#define	convertSequences_noRepcodes zfs_convertSequences_noRepcodes
 
 /* lib/compress/zstd_compress_literals.o: */
 #define	ZSTD_compressLiterals zfs_ZSTD_compressLiterals
@@ -319,6 +321,8 @@
 #define	ZSTD_ldm_adjustParameters zfs_ZSTD_ldm_adjustParameters
 #define	ZSTD_ldm_blockCompress zfs_ZSTD_ldm_blockCompress
 #define	ZSTD_ldm_fillHashTable zfs_ZSTD_ldm_fillHashTable
+#define	ZSTD_ldm_gear_feed zfs_ZSTD_ldm_gear_feed
+#define	ZSTD_ldm_gear_reset zfs_ZSTD_ldm_gear_reset
 #define	ZSTD_ldm_generateSequences zfs_ZSTD_ldm_generateSequences
 #define	ZSTD_ldm_getMaxNbSeq zfs_ZSTD_ldm_getMaxNbSeq
 #define	ZSTD_ldm_getTableSize zfs_ZSTD_ldm_getTableSize
@@ -355,6 +359,7 @@
 #define	ZSTD_copyDDictParameters zfs_ZSTD_copyDDictParameters
 #define	ZSTD_createDDict zfs_ZSTD_createDDict
 #define	ZSTD_createDDict_advanced zfs_ZSTD_createDDict_advanced
+#define	ZSTD_createDDict_advanced_internal zfs_ZSTD_createDDict_advanced_internal
 #define	ZSTD_createDDict_byReference zfs_ZSTD_createDDict_byReference
 #define	ZSTD_estimateDDictSize zfs_ZSTD_estimateDDictSize
 #define	ZSTD_freeDDict zfs_ZSTD_freeDDict
@@ -376,7 +381,6 @@
 #define	ZSTD_DCtx_setParameter zfs_ZSTD_DCtx_setParameter
 #define	ZSTD_DStreamInSize zfs_ZSTD_DStreamInSize
 #define	ZSTD_DStreamOutSize zfs_ZSTD_DStreamOutSize
-#define	ZSTD_copyDCtx zfs_ZSTD_copyDCtx
 #define	ZSTD_createDCtx zfs_ZSTD_createDCtx
 #define	ZSTD_createDCtx_advanced zfs_ZSTD_createDCtx_advanced
 #define	ZSTD_createDStream zfs_ZSTD_createDStream
