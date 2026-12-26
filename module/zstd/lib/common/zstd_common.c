@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: BSD-3-Clause OR GPL-2.0-only
 /*
  * Copyright (c) Meta Platforms, Inc. and affiliates.
  * All rights reserved.
@@ -9,9 +8,7 @@
  * You may select, at your option, one of the above-listed licenses.
  */
 
-#ifdef _ZSTD_COMPAT_WRAPPER_H
-#undef ZSTD_isError   /* defined within zstd_internal.h */
-#endif
+
 
 /*-*************************************
 *  Dependencies
@@ -36,9 +33,6 @@ const char* ZSTD_versionString(void) { return ZSTD_VERSION_STRING; }
 /*! ZSTD_isError() :
  *  tells if a return value is an error code
  *  symbol is required for external callers */
-#ifdef _ZSTD_COMPAT_WRAPPER_H
-#define	ZSTD_isError zfs_ZSTD_isError
-#endif
 unsigned ZSTD_isError(size_t code) { return ERR_isError(code); }
 
 /*! ZSTD_getErrorName() :
@@ -52,3 +46,12 @@ ZSTD_ErrorCode ZSTD_getErrorCode(size_t code) { return ERR_getErrorCode(code); }
 /*! ZSTD_getErrorString() :
  *  provides error code string from enum */
 const char* ZSTD_getErrorString(ZSTD_ErrorCode code) { return ERR_getErrorString(code); }
+
+int ZSTD_isDeterministicBuild(void)
+{
+#if ZSTD_IS_DETERMINISTIC_BUILD
+    return 1;
+#else
+    return 0;
+#endif
+}
