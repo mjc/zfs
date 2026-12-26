@@ -9,6 +9,8 @@
  * You may select, at your option, one of the above-listed licenses.
  */
 
+
+
 #ifdef _ZSTD_COMPAT_WRAPPER_H
 #undef ZSTD_isError   /* defined within zstd_internal.h */
 #endif
@@ -52,3 +54,12 @@ ZSTD_ErrorCode ZSTD_getErrorCode(size_t code) { return ERR_getErrorCode(code); }
 /*! ZSTD_getErrorString() :
  *  provides error code string from enum */
 const char* ZSTD_getErrorString(ZSTD_ErrorCode code) { return ERR_getErrorString(code); }
+
+int ZSTD_isDeterministicBuild(void)
+{
+#if ZSTD_IS_DETERMINISTIC_BUILD
+    return 1;
+#else
+    return 0;
+#endif
+}
