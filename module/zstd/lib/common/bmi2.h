@@ -14,8 +14,11 @@
 
 #include "compiler.h"
 
-#if defined(ZSTD_USE_KERNEL_CPU_FEATURES)
+#if DYNAMIC_BMI2 && defined(ZSTD_USE_KERNEL_CPU_FEATURES)
 #  include <asm/cpufeature.h>
+#  ifdef current
+#    undef current
+#  endif
 #endif
 
 /*
@@ -29,7 +32,7 @@
  */
 #if !DYNAMIC_BMI2
 #  define ZSTD_USE_BMI2(bmi2) 0
-#  define ZSTD_SET_BMI2(state, value) do { } while (0)
+#  define ZSTD_SET_BMI2(state, value) do { (state) = 0; } while (0)
 #elif defined(ZSTD_USE_KERNEL_CPU_FEATURES)
 #  define ZSTD_USE_BMI2(bmi2) cpu_feature_enabled(X86_FEATURE_BMI2)
 #  define ZSTD_SET_BMI2(state, value) do { (state) = 0; } while (0)
