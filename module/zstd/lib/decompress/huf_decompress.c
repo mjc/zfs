@@ -18,6 +18,7 @@
 ****************************************************************/
 #include <string.h>     /* memcpy, memset */
 #include "../common/compiler.h"
+#include "../common/bmi2.h"
 #include "../common/bitstream.h"  /* BIT_* */
 #include "../common/fse.h"        /* to compress headers */
 #define HUF_STATIC_LINKING_ONLY
@@ -77,7 +78,7 @@
     static size_t fn(void* dst, size_t dstSize, void const* cSrc,           \
                      size_t cSrcSize, HUF_DTable const* DTable, int bmi2)   \
     {                                                                       \
-        if (bmi2) {                                                         \
+        if (ZSTD_USE_BMI2(bmi2)) {                                          \
             return fn##_bmi2(dst, dstSize, cSrc, cSrcSize, DTable);         \
         }                                                                   \
         return fn##_default(dst, dstSize, cSrc, cSrcSize, DTable);          \

@@ -278,6 +278,9 @@ ZFS_ZSTD_FLAGS += -U__BMI__
 # Quiet warnings about frame size due to unused code in unmodified zstd lib
 ZFS_ZSTD_FLAGS += -Wframe-larger-than=20480
 
+# Use Linux kernel CPU feature detection on x86
+ZFS_ZSTD_FLAGS += -DZSTD_LINUX_KERNEL
+
 ZSTD_OBJS := \
 	zfs_zstd.o \
 	zstd_sparc.o

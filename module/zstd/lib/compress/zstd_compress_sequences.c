@@ -13,6 +13,7 @@
  *  Dependencies
  ***************************************/
 #include "zstd_compress_sequences.h"
+#include "../common/bmi2.h"
 
 /**
  * -log2(x / 256) lookup table for x in [0, 256).
@@ -403,7 +404,7 @@ size_t ZSTD_encodeSequences(
 {
     DEBUGLOG(5, "ZSTD_encodeSequences: dstCapacity = %u", (unsigned)dstCapacity);
 #if DYNAMIC_BMI2
-    if (bmi2) {
+    if (ZSTD_USE_BMI2(bmi2)) {
         return ZSTD_encodeSequences_bmi2(dst, dstCapacity,
                                          CTable_MatchLength, mlCodeTable,
                                          CTable_OffsetBits, ofCodeTable,
